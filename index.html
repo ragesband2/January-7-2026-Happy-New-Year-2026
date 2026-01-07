@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy New Year 2026</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #0a0e27 0%, #1a1a3e 50%, #16213e 100%);
+            color: #fff;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+        
+        /* Fireworks background */
+        .firework {
+            position: fixed;
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            animation: firework 3s ease-in-out infinite;
+            z-index: 0;
+        }
+        
+        @keyframes firework {
+            0% {
+                transform: translateY(100vh) scale(0);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            50% {
+                transform: translateY(50vh) scale(1);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(0) scale(0);
+                opacity: 0;
+            }
+        }
+        
+        header {
+            text-align: center;
+            padding: 2rem 1rem;
+            position: relative;
+            z-index: 1;
+        }
+        
+        h1 {
+            font-size: 3.5rem;
+            margin-bottom: 0.5rem;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+            background: linear-gradient(90deg, #ff9966, #ff5e62, #ff9966);
+            background-size: 200% auto;
+            color: transparent;
+            -webkit-background-clip: text;
+            background-clip: text;
+            animation: shine 3s linear infinite;
+        }
+        
+        @keyframes shine {
+            to {
+                background-position: 200% center;
+            }
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .new-year-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 15px;
+            margin: 2rem 0;
+        }
+        
+        .table-cell {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(5px);
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+        
+        .table-cell:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+            background: rgba(255, 255, 255, 0.15);
+        }
+        
+        .image-container {
+            width: 100%;
+            height: 150px;
+            overflow: hidden;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            position: relative;
+        }
+        
+        .jowa-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: filter 2s ease, transform 0.5s ease;
+            filter: hue-rotate(0deg) saturate(100%);
+        }
+        
+        .table-cell:hover .jowa-image {
+            transform: scale(1.05);
+            filter: hue-rotate(180deg) saturate(150%);
+        }
+        
+        /* Glow effect */
+        .glow {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border-radius: 10px;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+            pointer-events: none;
+            box-shadow: 0 0 20px 5px rgba(255, 255, 255, 0.5);
+            animation: colorChange 4s infinite alternate;
+        }
+        
+        .table-cell:hover .glow {
+            opacity: 1;
+        }
+        
+        @keyframes colorChange {
+            0% {
+                box-shadow: 0 0 20px 5px rgba(255, 0, 0, 0.7);
+            }
+            25% {
+                box-shadow: 0 0 20px 5px rgba(0, 255, 0, 0.7);
+            }
+            50% {
+                box-shadow: 0 0 20px 5px rgba(0, 0, 255, 0.7);
+            }
+            75% {
+                box-shadow: 0 0 20px 5px rgba(255, 255, 0, 0.7);
+            }
+            100% {
+                box-shadow: 0 0 20px 5px rgba(255, 0, 255, 0.7);
+            }
+        }
+        
+        .jowa-text {
+            font-size: 1.2rem;
+            font-weight: bold;
+            margin-top: 10px;
+            color: #fff;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 2rem;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .countdown {
+            font-size: 2rem;
+            margin: 2rem 0;
+            text-align: center;
+            font-weight: bold;
+        }
+        
+        .countdown span {
+            display: inline-block;
+            padding: 10px 20px;
+            margin: 0 5px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            min-width: 80px;
+        }
+        
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+            
+            .new-year-table {
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .table-row {
+                display: flex;
+                flex-wrap: wrap;
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .table-cell {
+                width: calc(50% - 30px);
+                margin: 15px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .table-cell {
+                width: calc(100% - 30px);
+            }
+            
+            .countdown span {
+                min-width: 60px;
+                padding: 5px 10px;
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>🎊 Happy New Year 2026 🎊</h1>
+        <p>Magandang Bagong Taon sa Lahat!</p>
+    </header>
+    
+    <div class="container">
+        <div class="countdown">
+            <div id="countdown-timer">
+                <span id="days">00</span>
+                <span id="hours">00</span>
+                <span id="minutes">00</span>
+                <span id="seconds">00</span>
+            </div>
+            <p>Days Hours Minutes Seconds until 2026</p>
+        </div>
+        
+        <table class="new-year-table">
+            <tr class="table-row">
+                <td class="table-cell">
+                    <div class="image-container">
+                        <img src="https://picsum.photos/seed/jowa1/300/150.jpg" alt="Jowas" class="jowa-image">
+                        <div class="glow"></div>
+                    </div>
+                    <div class="jowa-text">Mahal ko sina 10K Jowas</div>
+                </td>
+                <td class="table-cell">
+                    <div class="image-container">
+                        <img src="https://picsum.photos/seed/jowa2/300/150.jpg" alt="Jowas" class="jowa-image">
+                        <div class="glow"></div>
+                    </div>
+                    <div class="jowa-text">Mahal ko sina Million Jowas</div>
+                </td>
+                <td class="table-cell">
+                    <div class="image-container">
+                        <img src="https://picsum.photos/seed/jowa3/300/150.jpg" alt="Jowas" class="jowa-image">
+                        <div class="glow"></div>
+                    </div>
+                    <div class="jowa-text">Mahal ko sina Billion Jowas</div>
+                </td>
+            </tr>
+            <tr class="table-row">
+                <td class="table-cell">
+                    <div class="image-container">
+                        <img src="https://picsum.photos/seed/jowa4/300/150.jpg" alt="Jowas" class="jowa-image">
+                        <div class="glow"></div>
+                    </div>
+                    <div class="jowa-text">Mahal ko sina Trillion Jowas</div>
+                </td>
+                <td class="table-cell">
+                    <div class="image-container">
+                        <img src="https://picsum.photos/seed/jowa5/300/150.jpg" alt="Jowas" class="jowa-image">
+                        <div class="glow"></div>
+                    </div>
+                    <div class="jowa-text">Mahal ko sina Polygamy Jowas</div>
+                </td>
+                <td class="table-cell">
+                    <div class="image-container">
+                        <img src="https://picsum.photos/seed/jowa6/300/150.jpg" alt="Jowas" class="jowa-image">
+                        <div class="glow"></div>
+                    </div>
+                    <div class="jowa-text">Mahal ko sina Rebound Jowas</div>
+                </td>
+            </tr>
+            <tr class="table-row">
+                <td class="table-cell">
+                    <div class="image-container">
+                        <img src="https://picsum.photos/seed/jowa7/300/150.jpg" alt="Jowas" class="jowa-image">
+                        <div class="glow"></div>
+                    </div>
+                    <div class="jowa-text">Mahal ko sina Third Party Jowas</div>
+                </td>
+                <td class="table-cell">
+                    <div class="image-container">
+                        <img src="https://picsum.photos/seed/jowa8/300/150.jpg" alt="Jowas" class="jowa-image">
+                        <div class="glow"></div>
+                    </div>
+                    <div class="jowa-text">Mahal ko sina Concubinage Jowas</div>
+                </td>
+                <td class="table-cell">
+                    <div class="image-container">
+                        <img src="https://picsum.photos/seed/jowa9/300/150.jpg" alt="Jowas" class="jowa-image">
+                        <div class="glow"></div>
+                    </div>
+                    <div class="jowa-text">Mahal ko sina Kabit Jowas</div>
+                </td>
+            </tr>
+            <tr class="table-row">
+                <td class="table-cell">
+                    <div class="image-container">
+                        <img src="https://picsum.photos/seed/jowa10/300/150.jpg" alt="Jowas" class="jowa-image">
+                        <div class="glow"></div>
+                    </div>
+                    <div class="jowa-text">Mahal ko sina Santa Claus Jowas</div>
+                </td>
+                <td class="table-cell">
+                    <div class="image-container">
+                        <img src="https://picsum.photos/seed/jowa11/300/150.jpg" alt="Jowas" class="jowa-image">
+                        <div class="glow"></div>
+                    </div>
+                    <div class="jowa-text">Mahal ko sina Reindeer Jowas</div>
+                </td>
+                <td class="table-cell">
+                    <div class="image-container">
+                        <img src="https://picsum.photos/seed/jowa12/300/150.jpg" alt="Jowas" class="jowa-image">
+                        <div class="glow"></div>
+                    </div>
+                    <div class="jowa-text">Mahal ko sina Syota Jowas</div>
+                </td>
+            </tr>
+            <tr class="table-row">
+                <td class="table-cell">
+                    <div class="image-container">
+                        <img src="https://picsum.photos/seed/jowa13/300/150.jpg" alt="Jowas" class="jowa-image">
+                        <div class="glow"></div>
+                    </div>
+                    <div class="jowa-text">Mahal ko sina Kasintahan Jowas</div>
+                </td>
+                <td class="table-cell">
+                    <div class="image-container">
+                        <img src="https://picsum.photos/seed/jowa14/300/150.jpg" alt="Jowas" class="jowa-image">
+                        <div class="glow"></div>
+                    </div>
+                    <div class="jowa-text">Mahal ko sina Kalaguyo Jowas</div>
+                </td>
+                <td class="table-cell">
+                    <div class="image-container">
+                        <img src="https://picsum.photos/seed/jowa15/300/150.jpg" alt="Jowas" class="jowa-image">
+                        <div class="glow"></div>
+                    </div>
+                    <div class="jowa-text">Mahal ko sina Kasosyo Jowas</div>
+                </td>
+            </tr>
+            <tr class="table-row">
+                <td class="table-cell">
+                    <div class="image-container">
+                        <img src="https://picsum.photos/seed/jowa16/300/150.jpg" alt="Jowas" class="jowa-image">
+                        <div class="glow"></div>
+                    </div>
+                    <div class="jowa-text">Mahal ko sina Regalo Jowas</div>
+                </td>
+                <td class="table-cell">
+                    <div class="image-container">
+                        <img src="https://picsum.photos/seed/jowa17/300/150.jpg" alt="Jowas" class="jowa-image">
+                        <div class="glow"></div>
+                    </div>
+                    <div class="jowa-text">Mahal ko sina Aguinaldo Jowas</div>
+                </td>
+                <td class="table-cell">
+                    <div class="image-container">
+                        <img src="https://picsum.photos/seed/jowa18/300/150.jpg" alt="Jowas" class="jowa-image">
+                        <div class="glow"></div>
+                    </div>
+                    <div class="jowa-text">Mahal ko sina Bagong Taon Jowas</div>
+                </td>
+            </tr>
+            <tr class="table-row">
+                <td class="table-cell" style="margin: 0 auto; display: table-cell;">
+                    <div class="image-container">
+                        <img src="https://picsum.photos/seed/jowa19/300/150.jpg" alt="Jowas" class="jowa-image">
+                        <div class="glow"></div>
+                    </div>
+                    <div class="jowa-text">Mahal ko sina Pasko Jowas</div>
+                </td>
+            </tr>
+        </table>
+    </div>
+    
+    <footer>
+        <p>© 2026 Happy New Year Celebration | Wishing everyone a prosperous and joyful year ahead!</p>
+    </footer>
+    
+    <script>
+        // Create fireworks in the background
+        function createFireworks() {
+            const colors = ['#ff0000', '#00ff00', '#0000ff', '#ffff00', '#ff00ff', '#00ffff'];
+            
+            for (let i = 0; i < 50; i++) {
+                const firework = document.createElement('div');
+                firework.classList.add('firework');
+                firework.style.left = Math.random() * 100 + '%';
+                firework.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                firework.style.animationDelay = Math.random() * 3 + 's';
+                firework.style.animationDuration = (Math.random() * 3 + 2) + 's';
+                document.body.appendChild(firework);
+            }
+        }
+        
+        // Countdown timer to New Year 2026
+        function updateCountdown() {
+            const now = new Date();
+            const newYear = new Date('January 1, 2026 00:00:00');
+            const diff = newYear - now;
+            
+            if (diff <= 0) {
+                document.getElementById('days').textContent = '00';
+                document.getElementById('hours').textContent = '00';
+                document.getElementById('minutes').textContent = '00';
+                document.getElementById('seconds').textContent = '00';
+                return;
+            }
+            
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+            
+            document.getElementById('days').textContent = days < 10 ? '0' + days : days;
+            document.getElementById('hours').textContent = hours < 10 ? '0' + hours : hours;
+            document.getElementById('minutes').textContent = minutes < 10 ? '0' + minutes : minutes;
+            document.getElementById('seconds').textContent = seconds < 10 ? '0' + seconds : seconds;
+        }
+        
+        // Add interactive image effect
+        function addImageInteraction() {
+            const images = document.querySelectorAll('.jowa-image');
+            
+            images.forEach(img => {
+                let hueRotate = 0;
+                let saturate = 100;
+                let interval;
+                
+                img.addEventListener('mouseenter', function() {
+                    interval = setInterval(() => {
+                        hueRotate = (hueRotate + 5) % 360;
+                        saturate = 100 + Math.sin(hueRotate * Math.PI / 180) * 50;
+                        this.style.filter = `hue-rotate(${hueRotate}deg) saturate(${saturate}%)`;
+                    }, 50);
+                });
+                
+                img.addEventListener('mouseleave', function() {
+                    clearInterval(interval);
+                    this.style.filter = 'hue-rotate(0deg) saturate(100%)';
+                });
+            });
+        }
+        
+        // Initialize everything when page loads
+        window.addEventListener('load', function() {
+            createFireworks();
+            updateCountdown();
+            setInterval(updateCountdown, 1000);
+            addImageInteraction();
+        });
+    </script>
+</body>
+</html>
